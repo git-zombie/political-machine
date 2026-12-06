@@ -7,6 +7,25 @@
   var app = document.getElementById('app');
   var episodeId = document.body.getAttribute('data-episode');
 
+  /* Value profile: the viewer's slider weights, saved in this browser
+     (localStorage) and shared across every episode, since they describe the
+     viewer's values, not the policy. No account, nothing leaves the browser. */
+  var PROFILE_KEY = 'policyArena.valueProfile.v1';
+  function loadProfile() {
+    try {
+      var p = JSON.parse(localStorage.getItem(PROFILE_KEY));
+      return p && typeof p.weights === 'object' ? p : null;
+    } catch (e) { return null; }
+  }
+  function saveProfile(weights, presetId) {
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify({ weights: weights, preset: presetId || null, savedAt: new Date().toISOString() }));
+    } catch (e) { /* storage blocked (private mode etc.): sliders still work, just don't persist */ }
+  }
+  function clearProfile() {
+    try { localStorage.removeItem(PROFILE_KEY); } catch (e) {}
+  }
+
   Promise.all([
     PA.getJSON(PA.root() + 'data/cast.json'),
     PA.getJSON(PA.root() + 'data/episodes/' + episodeId + '.json')
@@ -30,6 +49,7 @@
     judges.forEach(function (j) { weights[j.id] = 0; });
     var rows = {};      // judge id -> {slider, value}
     var presetBtns = {};
+    var activePreset = null;
 
     /* ---- header + policy card ---- */
     var h1 = el('h1');
@@ -49,17 +69,22 @@
 
     cast.presets.forEach(function (p) {
       var b = el('button', { class: 'preset', type: 'button', text: p.label });
-      b.addEventListener('click', function () { applyWeights(p.weights, p.id); });
+      b.addEventListener('click', function () { applyWeights(p.weights, p.id); persist(); });
       presetBtns[p.id] = b;
       presetRow.appendChild(b);
     });
     var resetBtn = el('button', { class: 'preset reset', type: 'button', text: 'Reset sliders' });
-    resetBtn.addEventListener('click', function () { applyWeights(null, cast.presets[0] && cast.presets[0].id); });
+    resetBtn.addEventListener('click', function () {
+      applyWeights(null, cast.presets[0] && cast.presets[0].id);
+      clearProfile();
+      saveNote.textContent = 'Reset. Your weights are no longer saved.';
+    });
+    var saveNote = el('div', { class: 'sub save-note', 'aria-live': 'polite' });
     presetRow.appendChild(resetBtn);
 
     var scoreboard = el('div', { class: 'scoreboard' }, [
       el('div', { class: 'score-main' }, [el('div', { class: 'lbl', text: 'Your Score' }), aggNum, aggSub]),
-      el('div', { class: 'presets' }, [el('div', { class: 'lbl', text: 'Try a values profile' }), presetRow])
+      el('div', { class: 'presets' }, [el('div', { class: 'lbl', text: 'Try a values profile' }), presetRow, saveNote])
     ]);
 
     /* ---- judge panel ---- */
@@ -89,6 +114,7 @@
         wval.textContent = weights[j.id].toFixed(1);
         setActivePreset(null);
         recompute();
+        persist();
       });
       rows[j.id] = { slider: slider, value: wval };
 
@@ -139,10 +165,22 @@
       footer()
     ].forEach(function (n) { app.appendChild(n); });
 
-    applyWeights(null, cast.presets[0] && cast.presets[0].id);
+    var saved = loadProfile();
+    if (saved) {
+      applyWeights(saved.weights, saved.preset);
+      saveNote.textContent = 'Loaded your saved weights from this browser.';
+    } else {
+      applyWeights(null, cast.presets[0] && cast.presets[0].id);
+    }
 
     /* ---- behavior ---- */
+    function persist() {
+      saveProfile(Object.assign({}, weights), activePreset);
+      saveNote.textContent = 'Your weights are saved in this browser and carry over to every episode.';
+    }
+
     function setActivePreset(id) {
+      activePreset = id;
       Object.keys(presetBtns).forEach(function (k) {
         presetBtns[k].classList.toggle('active', k === id);
         presetBtns[k].setAttribute('aria-pressed', String(k === id));
