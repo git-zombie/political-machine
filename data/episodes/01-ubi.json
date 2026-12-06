@@ -1,0 +1,32 @@
+{
+  "id": "01-ubi",
+  "number": 1,
+  "kicker": "Policy Arena · Episode 1 · Judge Panel Demo",
+  "headline": ["Ten animals. One policy.", "Your values decide who wins."],
+  "policy": {
+    "name": "Universal Basic Income",
+    "description": "$1,000/month paid to every U.S. adult citizen, funded by a new 8% national value-added tax (VAT) and elimination of most existing means-tested welfare programs (SNAP, TANF, housing vouchers, etc.)."
+  },
+  "scores": {
+    "liberty": { "score": 6, "rationale": "UBI modestly expands individual liberty by replacing restrictive means-tested welfare (with eligibility verification, behavioral conditions, and in-kind constraints) with unrestricted cash recipients can spend freely. The new 8% VAT imposes a direct economic constraint on all citizens' purchasing power, partially offsetting that gain." },
+    "opp":     { "score": 4, "rationale": "Universal capital access is offset by replacing highly targeted programs that concentrated resources on the most unequal starting conditions (housing, nutrition, child support). A flat transfer to all is less equalizing per dollar than targeted spending, and the regressive VAT shifts cost onto lower-income households." },
+    "out":     { "score": 5, "rationale": "A universal cash floor compresses disparities, but that effect is substantially offset by the regressive VAT and the loss of targeted programs that disproportionately benefited the most vulnerable — net effect is only modest compression." },
+    "eff":     { "score": 4, "rationale": "The VAT is a relatively efficient tax and welfare consolidation cuts poverty-trap distortions and admin overhead. But a UBI worth ~25% of median individual income would meaningfully reduce labor supply — that deadweight loss likely outweighs the efficiency gains." },
+    "fiscal":  { "score": 2, "rationale": "Roughly $3.1T/year in transfers against only ~$1.1–1.4T in combined VAT revenue and welfare savings leaves a structural deficit near $1.8T/year — on the order of 60% unfunded as written." },
+    "sec":     { "score": 5, "rationale": "A universal income floor could reduce desperation-driven crime, but eliminating targeted programs creates coverage gaps for populations needing specialized support (housing, disability) — net roughly neutral with real transition risk." },
+    "env":     { "score": 3, "rationale": "More disposable income for most citizens tends to drive higher consumption, raising resource use and emissions, with no offsetting mechanism (no carbon pricing, no efficiency incentive) built into the design." },
+    "coh":     { "score": 3, "rationale": "Cross-cutting divisions: the VAT alienates anti-tax and deficit-hawk constituencies, welfare elimination alienates current recipients and progressives, and there's genuine disagreement over whether $1,000/month adequately replaces existing benefits." },
+    "power":   { "score": 8, "rationale": "Administration moves entirely to a single federal cash-transfer mechanism and a federal VAT, replacing the fragmented state/local administration of existing means-tested programs. Descriptive, not a value judgment — whether that's good depends on how much you trust central administration versus local discretion." },
+    "enf":     { "score": 3, "rationale": "IRS payment infrastructure exists, but as written the funding math doesn't close — an 8% VAT plausibly raises $500–700B/year, far short of the ~$3.1T needed. Standing up new VAT compliance infrastructure at that scale is itself a heavy lift." }
+  },
+  "debate": {
+    "pair": ["fiscal", "power"],
+    "intro": "Every episode, one pair of judges is pulled into a live rebuttal, each responding to the other's specific rationale. In this pilot the pair was picked by score: **🦉 Owl (Fiscal Sustainability, 2/10)** and **🦁 Lion (Institutional Power Concentration, 8/10)** were furthest apart — the panel's full 6-point spread, auto-selected, no human picking sides. From later episodes the pair is chosen for the most direct disagreement: competing claims about the same underlying fact.",
+    "turns": [
+      { "judge": "fiscal", "text": "Roughly $3.1T/year in transfers against only ~$1.1–1.4T in combined VAT revenue and welfare savings leaves a structural deficit near $1.8T/year — on the order of 60% unfunded as written." },
+      { "judge": "power",  "text": "Administration moves entirely to a single federal cash-transfer mechanism and a federal VAT, replacing the fragmented state/local administration of existing means-tested programs." },
+      { "judge": "fiscal", "text": "A $1.8-trillion structural deficit locked into one federal cash-transfer system is politically safer to ignore than to fix — no spillover effects on the states to force adjustment, no fragmented incentives to trim scope, just one unified underfunded mechanism you can run at a loss indefinitely. Consolidation doesn't make this fiscally coherent; it makes the fiscal incoherence easier to sustain." },
+      { "judge": "power",  "text": "You've got it backward: a single $1.8-trillion deficit can't hide in committee markup and state budgets the way fragmented programs do — it surfaces as the same massive line item every fiscal cycle, forcing a reckoning rather than enabling the distributed avoidance you're describing. That visibility and political pain is what actually drives adjustment; fragmentation is the enabler of indefinite evasion, not consolidation." }
+    ]
+  }
+}

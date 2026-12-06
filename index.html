@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Policy Arena — ten animal judges, one policy</title>
+  <meta name="description" content="Ten recurring animal judges score a policy proposal blind. Set your own value weights and see who wins for you.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#14161c">
+  <meta property="og:title" content="Policy Arena">
+  <meta property="og:description" content="Ten recurring animal judges score a policy proposal blind. Set your own value weights and see who wins for you.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦉%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/arena.css">
+</head>
+<body data-root="./">
+  <main class="wrap" id="app">
+    <div class="topbar"><span class="brand">Policy Arena</span><a href="#episodes">Season 1 ↓</a></div>
+
+    <p class="kicker">SaltyBets, but for policy</p>
+    <h1>Ten animals judge every policy.<br>Your values pick the winner.</h1>
+    <p class="lede">
+      Each episode, ten recurring animal judges — each one standing for a single value, like <strong>liberty</strong>,
+      <strong>fiscal sustainability</strong> or <strong>enforceability</strong> — score a policy proposal blind, with no
+      peeking at each other. The two who clash hardest are pulled into a debate. Then you set <strong>your own weights</strong>
+      and see the score your values would give it.
+    </p>
+
+    <div class="section-lbl">How it works</div>
+    <div class="how">
+      <div class="how-step"><b>1 · Blind scoring</b>Every judge scores the policy 0–10 on its own dimension, independently, so nobody anchors on anybody else.</div>
+      <div class="how-step"><b>2 · The clash</b>The pair with the most direct disagreement — competing claims about the same fact — debate it out.</div>
+      <div class="how-step"><b>3 · Your weights</b>Slide each judge up or down to say how much you care. The aggregate becomes your score, not ours.</div>
+    </div>
+
+    <div class="section-lbl" id="episodes">Season 1 · ten episodes</div>
+    <div class="episodes" id="episodes-list"><p class="lede">Loading episodes…</p></div>
+
+    <div class="section-lbl">The judges — same species every episode</div>
+    <div class="cast" id="cast"></div>
+
+    <footer>
+      <p>The judges are AI agents; their scores and rationales are generated, not human expert opinion. Scores sit on neutral 0–10 spectra — a low score isn’t “bad,” it’s where the policy lands on that axis. This site is an early public prototype.</p>
+    </footer>
+  </main>
+  <noscript><p style="max-width:920px;margin:0 auto;padding:0 16px;">Policy Arena needs JavaScript to load its episodes and sliders.</p></noscript>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

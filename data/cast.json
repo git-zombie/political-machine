@@ -1,0 +1,31 @@
+{
+  "judges": [
+    { "id": "liberty", "animal": "🦊", "animalName": "Fox",       "dimension": "Individual Liberty" },
+    { "id": "opp",     "animal": "🦫", "animalName": "Beaver",    "dimension": "Equality of Opportunity" },
+    { "id": "out",     "animal": "🐝", "animalName": "Bee",       "dimension": "Equality of Outcome" },
+    { "id": "eff",     "animal": "🐜", "animalName": "Ant",       "dimension": "Economic Efficiency" },
+    { "id": "fiscal",  "animal": "🦉", "animalName": "Owl",       "dimension": "Fiscal Sustainability" },
+    { "id": "sec",     "animal": "🐺", "animalName": "Wolf",      "dimension": "Security & Order" },
+    { "id": "env",     "animal": "🐘", "animalName": "Elephant",  "dimension": "Environmental Sustainability" },
+    { "id": "coh",     "animal": "🐬", "animalName": "Dolphin",   "dimension": "Social Cohesion" },
+    { "id": "power",   "animal": "🦁", "animalName": "Lion",      "dimension": "Institutional Power Concentration" },
+    { "id": "enf",     "animal": "🐴", "animalName": "Workhorse", "dimension": "Enforceability" }
+  ],
+  "presets": [
+    {
+      "id": "neutral",
+      "label": "Neutral (raw average)",
+      "weights": { "liberty": 0, "opp": 0, "out": 0, "eff": 0, "fiscal": 0, "sec": 0, "env": 0, "coh": 0, "power": 0, "enf": 0 }
+    },
+    {
+      "id": "libertarian",
+      "label": "Libertarian",
+      "weights": { "liberty": 2, "opp": 0, "out": -1.5, "eff": 1, "fiscal": 1.5, "sec": 0, "env": 0, "coh": 0, "power": -2, "enf": 1 }
+    },
+    {
+      "id": "egalitarian",
+      "label": "Egalitarian",
+      "weights": { "liberty": 0.5, "opp": 2, "out": 2, "eff": 0, "fiscal": 0.5, "sec": 0.5, "env": 0.5, "coh": 1, "power": 0.5, "enf": 0.5 }
+    }
+  ]
+}

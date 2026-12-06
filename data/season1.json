@@ -1,0 +1,30 @@
+{
+  "season": 1,
+  "title": "Season 1",
+  "episodes": [
+    {
+      "id": "01-ubi",
+      "number": 1,
+      "status": "live",
+      "title": "Universal Basic Income + VAT",
+      "summary": "$1,000/month to every adult citizen, paid for by an 8% national VAT and the end of most means-tested welfare.",
+      "note": "Pilot · Owl vs Lion"
+    },
+    { "id": "02-school-choice",   "number": 2,  "status": "upcoming", "title": "Universal school choice",              "summary": "Voucher expansion so public education funding follows the student." },
+    { "id": "03-cannabis",        "number": 3,  "status": "upcoming", "title": "Federal cannabis legalization",        "summary": "Remove cannabis from federal prohibition." },
+    { "id": "04-carbon-dividend", "number": 4,  "status": "upcoming", "title": "Carbon tax with dividend rebate",      "summary": "Price carbon and return the revenue to households." },
+    { "id": "05-single-payer",    "number": 5,  "status": "upcoming", "title": "Single-payer healthcare",              "summary": "One national public health insurer." },
+    { "id": "06-zoning",          "number": 6,  "status": "upcoming", "title": "Federal preemption of local zoning",   "summary": "Override local zoning rules to boost housing supply." },
+    { "id": "07-sentencing",      "number": 7,  "status": "upcoming", "title": "Mandatory minimum sentencing repeal",  "summary": "End mandatory minimums and return discretion to judges." },
+    { "id": "08-national-service","number": 8,  "status": "upcoming", "title": "Universal national service",           "summary": "18 months of service for everyone, with a civilian or military option." },
+    { "id": "09-ai-audits",       "number": 9,  "status": "upcoming", "title": "Frontier AI pre-deployment audits",    "summary": "Mandatory audits before frontier AI models can be deployed." },
+    {
+      "id": "10-balanced-budget",
+      "number": 10,
+      "status": "upcoming",
+      "title": "Balanced budget amendment",
+      "summary": "A constitutional rule: raising the debt requires a 3/5 supermajority.",
+      "note": "Finale · Owl vs Lion rematch"
+    }
+  ]
+}
