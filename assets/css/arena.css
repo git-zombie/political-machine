@@ -144,6 +144,7 @@ footer p{margin:0 0 8px;}
   transition:color .2s ease;
 }
 .score-main .sub{font-size:13px;color:var(--muted2);}
+.presets .save-note{font-size:12px;color:var(--muted2);min-height:1.2em;margin-top:2px;}
 
 .presets{
   flex:1 1 260px;

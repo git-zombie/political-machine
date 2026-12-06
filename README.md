@@ -60,7 +60,7 @@ Repo → Settings → Pages → *Deploy from a branch* → `main` / `(root)`. No
 Static Pages is only the **interim hub**. The long-term plan needs things a static host can't do:
 
 - user accounts,
-- a persistent per-user value profile (today your slider settings reset on reload),
+- a value profile that follows the viewer across devices (today the slider weights are saved only in that browser, via `localStorage` key `policyArena.valueProfile.v1`, and shared across all episodes; *Reset sliders* clears them),
 - aggregate analytics — where people's values land, which rationales resonate.
 
 That means a real backend. The stack is **still undecided** — Next.js + Supabase (managed Postgres + auth) vs Next.js + Prisma + Postgres. Nothing here assumes either; the JSON data shapes are deliberately API-shaped so episodes can later be served from a database.
